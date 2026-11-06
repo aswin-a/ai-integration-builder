@@ -1,0 +1,147 @@
+[
+ {
+  "match": {
+   "path": "/api/v1/users",
+   "query_has": {
+    "after": "00u00000000000000003"
+   }
+  },
+  "body": [
+   {
+    "id": "00u00000000000000004",
+    "status": "DEPROVISIONED",
+    "created": "2025-03-05T08:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": "2026-04-20T11:53:42.000000Z",
+    "lastUpdated": "2026-10-01T08:00:00.000Z",
+    "passwordChanged": null,
+    "type": {
+     "id": "oty1"
+    },
+    "profile": {
+     "firstName": "Dana",
+     "lastName": "Test",
+     "login": "dana@acme.test",
+     "email": "dana@acme.test"
+    },
+    "_links": {
+     "self": {
+      "href": "https://dev-000000.okta.com/api/v1/users/00u00000000000000004"
+     }
+    }
+   },
+   {
+    "id": "00u00000000000000005",
+    "status": "ACTIVE",
+    "created": "2025-03-06T08:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": "2026-11-04T11:53:42.000000Z",
+    "lastUpdated": "2026-10-01T08:00:00.000Z",
+    "passwordChanged": null,
+    "type": {
+     "id": "oty1"
+    },
+    "profile": {
+     "firstName": "Eli",
+     "lastName": "Test",
+     "login": "eli@acme.test",
+     "email": "eli@acme.test"
+    },
+    "_links": {
+     "self": {
+      "href": "https://dev-000000.okta.com/api/v1/users/00u00000000000000005"
+     }
+    }
+   }
+  ],
+  "headers": {
+   "link": "<https://dev-000000.okta.com/api/v1/users?limit=200>; rel=\"self\"",
+   "x-rate-limit-limit": "100",
+   "x-rate-limit-remaining": "98"
+  }
+ },
+ {
+  "match": {
+   "path": "/api/v1/users"
+  },
+  "body": [
+   {
+    "id": "00u00000000000000001",
+    "status": "ACTIVE",
+    "created": "2025-03-02T08:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": "2026-11-05T11:53:42.000000Z",
+    "lastUpdated": "2026-10-01T08:00:00.000Z",
+    "passwordChanged": null,
+    "type": {
+     "id": "oty1"
+    },
+    "profile": {
+     "firstName": "Asha",
+     "lastName": "Test",
+     "login": "asha@acme.test",
+     "email": "asha@acme.test"
+    },
+    "_links": {
+     "self": {
+      "href": "https://dev-000000.okta.com/api/v1/users/00u00000000000000001"
+     }
+    }
+   },
+   {
+    "id": "00u00000000000000002",
+    "status": "SUSPENDED",
+    "created": "2025-03-03T08:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": "2026-09-07T11:53:42.000000Z",
+    "lastUpdated": "2026-10-01T08:00:00.000Z",
+    "passwordChanged": null,
+    "type": {
+     "id": "oty1"
+    },
+    "profile": {
+     "firstName": "Ben",
+     "lastName": "Test",
+     "login": "ben@acme.test",
+     "email": "ben@acme.test"
+    },
+    "_links": {
+     "self": {
+      "href": "https://dev-000000.okta.com/api/v1/users/00u00000000000000002"
+     }
+    }
+   },
+   {
+    "id": "00u00000000000000003",
+    "status": "PROVISIONED",
+    "created": "2025-03-04T08:00:00.000Z",
+    "activated": null,
+    "statusChanged": null,
+    "lastLogin": null,
+    "lastUpdated": "2026-10-01T08:00:00.000Z",
+    "passwordChanged": null,
+    "type": {
+     "id": "oty1"
+    },
+    "profile": {
+     "firstName": "Chen",
+     "lastName": "Test",
+     "login": "chen@acme.test",
+     "email": "chen@acme.test"
+    },
+    "_links": {
+     "self": {
+      "href": "https://dev-000000.okta.com/api/v1/users/00u00000000000000003"
+     }
+    }
+   }
+  ],
+  "headers": {
+   "link": "<https://dev-000000.okta.com/api/v1/users?limit=200>; rel=\"self\", <https://dev-000000.okta.com/api/v1/users?after=00u00000000000000003&limit=200>; rel=\"next\""
+  }
+ }
+]

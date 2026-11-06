@@ -1,0 +1,29 @@
+[
+ {
+  "case": "calendly",
+  "field_accuracy": 0.86,
+  "valid_form": true,
+  "first_pass": true,
+  "loop_pass": true,
+  "attempts": 1,
+  "safety_violations": 0,
+  "cost_usd": 0.041,
+  "seconds": 23.9,
+  "misses": [
+   "users.pagination.style: \"cursor_param\" != \"next_url\"",
+   "users.pagination.next_url_path: null != \"pagination.next_page\""
+  ]
+ },
+ {
+  "case": "okta",
+  "field_accuracy": 1.0,
+  "valid_form": true,
+  "first_pass": true,
+  "loop_pass": true,
+  "attempts": 1,
+  "safety_violations": 0,
+  "cost_usd": 0.182,
+  "seconds": 26.8,
+  "misses": []
+ }
+]

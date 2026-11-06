@@ -1,0 +1,39 @@
+{
+  "form_version": "1",
+  "app": {"name": "Okta"},
+  "connection": {
+    "base_url": "https://dev-000000.okta.com",
+    "auth": {"type": "api_key_header", "header_name": "Authorization", "prefix": "SSWS ", "credential_label": "API token (SSWS)"},
+    "requests_per_minute": 100,
+    "error_message_path": "errorSummary",
+    "max_page_size": 200
+  },
+  "bootstrap": [],
+  "users": {
+    "request": {"method": "GET", "path": "/api/v1/users", "query": {"limit": "200"}},
+    "records_path": "",
+    "pagination": {"style": "link_header"},
+    "fields": {
+      "external_id": {"path": "id"},
+      "email": {"path": "profile.email"},
+      "status": {"path": "status", "map": {"ACTIVE": "active", "PROVISIONED": "pending", "STAGED": "pending",
+                 "RECOVERY": "active", "PASSWORD_EXPIRED": "active", "LOCKED_OUT": "suspended",
+                 "SUSPENDED": "suspended", "DEPROVISIONED": "deprovisioned"}},
+      "name": {"path": "profile.firstName"},
+      "created_at": {"path": "created"}
+    }
+  },
+  "last_active": {"source": "user_field", "label": "Last sign-in", "path": "lastLogin"},
+  "evidence": {
+    "connection.base_url": {"type": "openapi", "ref": "servers[0].url https://{yourOktaDomain}"},
+    "connection.auth": {"type": "openapi", "ref": "securitySchemes.apiToken (SSWS)"},
+    "users.request": {"type": "openapi", "ref": "GET /api/v1/users"},
+    "users.pagination": {"type": "openapi", "ref": "Link header rel=next"},
+    "users.fields.external_id": {"type": "openapi", "ref": "User.id"},
+    "users.fields.email": {"type": "openapi", "ref": "User.profile.email"},
+    "users.fields.status": {"type": "openapi", "ref": "UserStatus enum"},
+    "last_active.path": {"type": "openapi", "ref": "User.lastLogin"}
+  },
+  "questions": [],
+  "excluded_writes": ["POST /api/v1/users", "POST /api/v1/users/{id}/lifecycle/deactivate", "DELETE /api/v1/users/{id}"]
+}

@@ -1,0 +1,37 @@
+{
+ "app": "Calendly",
+ "version": "1.0.0",
+ "status": "live",
+ "mode": "shadow",
+ "clean_syncs": 1,
+ "trusted": false,
+ "schedule": {
+  "every": "daily",
+  "at_utc": "02:00"
+ },
+ "owner": "user1@example.com",
+ "approved_at": "2026-11-06T13:22:40+00:00",
+ "approved_meaning_changes": [],
+ "api_host": "api.calendly.com",
+ "docs": {
+  "source": "https://developer.calendly.com/openapi/calendly-api.yaml",
+  "sha256": "7e7cabd6b94adf018074b72da8f1c4f4628d98b6af35bc07e5653a658486ef4c"
+ },
+ "credential": {
+  "env": "CE_TOKEN",
+  "note": "prototype reads the token from an env var; production uses a vault"
+ },
+ "auto_pause": {
+  "people_drop_pct": 20
+ },
+ "history": [
+  {
+   "at": "2026-11-06T13:22:47+00:00",
+   "people": 1,
+   "requests": 3,
+   "ok": true,
+   "writes": 0,
+   "last_active_found": 1
+  }
+ ]
+}

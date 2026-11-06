@@ -1,0 +1,393 @@
+{
+ "draft": {
+  "form_version": "1",
+  "app": {
+   "name": "Calendly"
+  },
+  "connection": {
+   "base_url": "https://api.calendly.com",
+   "auth": {
+    "type": "bearer",
+    "header_name": "Authorization",
+    "prefix": "Bearer ",
+    "credential_label": "Personal Access Token"
+   },
+   "default_headers": {
+    "Content-Type": "application/json"
+   },
+   "requests_per_minute": 50,
+   "error_message_path": "message",
+   "max_page_size": 100
+  },
+  "bootstrap": [
+   {
+    "id": "whoami",
+    "request": {
+     "method": "GET",
+     "path": "/users/me"
+    },
+    "extract": {
+     "org_uri": "resource.current_organization",
+     "account_name": "resource.name"
+    }
+   }
+  ],
+  "users": {
+   "request": {
+    "method": "GET",
+    "path": "/organization_memberships",
+    "query": {
+     "organization": "{org_uri}",
+     "count": "100"
+    }
+   },
+   "records_path": "collection",
+   "pagination": {
+    "style": "next_url",
+    "next_url_path": "pagination.next_page_token"
+   },
+   "fields": {
+    "external_id": {
+     "path": "user.uri"
+    },
+    "email": {
+     "path": "user.slug"
+    },
+    "status": {
+     "constant": "active"
+    },
+    "role": {
+     "path": "role"
+    },
+    "is_admin": {
+     "path": "role",
+     "true_values": [
+      "owner",
+      "admin"
+     ]
+    },
+    "name": {
+     "path": "user.name"
+    },
+    "created_at": {
+     "path": "created_at"
+    }
+   }
+  },
+  "last_active": {
+   "source": "aggregate",
+   "label": "Most recent hosted meeting (last 90 days)",
+   "aggregate": {
+    "request": {
+     "method": "GET",
+     "path": "/scheduled_events",
+     "query": {
+      "organization": "{org_uri}",
+      "min_start_time": "{days_ago:90}",
+      "max_start_time": "{now}",
+      "count": "100",
+      "sort": "start_time:desc"
+     }
+    },
+    "records_path": "collection",
+    "pagination": {
+     "style": "next_url",
+     "next_url_path": "pagination.next_page"
+    },
+    "user_key_path": "event_memberships[].user",
+    "date_path": "start_time",
+    "function": "max"
+   }
+  },
+  "evidence": {
+   "connection.base_url": {
+    "type": "openapi",
+    "ref": "servers[0].url"
+   },
+   "connection.auth": {
+    "type": "openapi",
+    "ref": "components.securitySchemes.bearerAuth"
+   },
+   "users.request": {
+    "type": "openapi",
+    "ref": "GET /organization_memberships"
+   },
+   "users.pagination": {
+    "type": "openapi",
+    "ref": "Pagination.next_page"
+   },
+   "users.fields.external_id": {
+    "type": "openapi",
+    "ref": "OrganizationMembership.user.uri"
+   },
+   "users.fields.email": {
+    "type": "openapi",
+    "ref": "OrganizationMembership.user.email"
+   },
+   "users.fields.status": {
+    "type": "inferred",
+    "ref": "memberships list only current members; pending invites are a separate endpoint"
+   },
+   "users.fields.role": {
+    "type": "openapi",
+    "ref": "OrganizationMembership.role enum user/admin/owner"
+   },
+   "last_active.aggregate": {
+    "type": "inferred",
+    "ref": "no per-user last-login field below Enterprise; most recent hosted event used as proxy"
+   }
+  },
+  "questions": [
+   {
+    "id": "plan",
+    "text": "Which Calendly plan is your organization on? It decides where CloudEagle reads last active from.",
+    "recommended": 0,
+    "options": [
+     {
+      "label": "Standard / Teams (use the most recent hosted meeting as a proxy)",
+      "set": {}
+     },
+     {
+      "label": "Enterprise (use the Activity Log)",
+      "set": {
+       "last_active": {
+        "source": "aggregate",
+        "label": "Most recent Activity Log entry",
+        "aggregate": {
+         "request": {
+          "method": "GET",
+          "path": "/activity_log_entries",
+          "query": {
+           "organization": "{org_uri}",
+           "count": "100",
+           "sort": "occurred_at:desc"
+          }
+         },
+         "records_path": "collection",
+         "pagination": {
+          "style": "next_url",
+          "next_url_path": "pagination.next_page"
+         },
+         "user_key_path": "actor.uri",
+         "date_path": "occurred_at",
+         "function": "max"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "excluded_writes": [
+   "POST /scheduling_links",
+   "POST /webhook_subscriptions",
+   "DELETE /organization_memberships/{uuid}",
+   "POST /organizations/{uuid}/invitations"
+  ]
+ },
+ "fixes": [
+  [
+   "submit_fixed_form",
+   {
+    "form": {
+     "form_version": "1",
+     "app": {
+      "name": "Calendly"
+     },
+     "connection": {
+      "base_url": "https://api.calendly.com",
+      "auth": {
+       "type": "bearer",
+       "header_name": "Authorization",
+       "prefix": "Bearer ",
+       "credential_label": "Personal Access Token"
+      },
+      "default_headers": {
+       "Content-Type": "application/json"
+      },
+      "requests_per_minute": 50,
+      "error_message_path": "message",
+      "max_page_size": 100
+     },
+     "bootstrap": [
+      {
+       "id": "whoami",
+       "request": {
+        "method": "GET",
+        "path": "/users/me"
+       },
+       "extract": {
+        "org_uri": "resource.current_organization",
+        "account_name": "resource.name"
+       }
+      }
+     ],
+     "users": {
+      "request": {
+       "method": "GET",
+       "path": "/organization_memberships",
+       "query": {
+        "organization": "{org_uri}",
+        "count": "100"
+       }
+      },
+      "records_path": "collection",
+      "pagination": {
+       "style": "next_url",
+       "next_url_path": "pagination.next_page"
+      },
+      "fields": {
+       "external_id": {
+        "path": "user.uri"
+       },
+       "email": {
+        "path": "user.email"
+       },
+       "status": {
+        "constant": "active"
+       },
+       "role": {
+        "path": "role"
+       },
+       "is_admin": {
+        "path": "role",
+        "true_values": [
+         "owner",
+         "admin"
+        ]
+       },
+       "name": {
+        "path": "user.name"
+       },
+       "created_at": {
+        "path": "created_at"
+       }
+      }
+     },
+     "last_active": {
+      "source": "aggregate",
+      "label": "Most recent hosted meeting (last 90 days)",
+      "aggregate": {
+       "request": {
+        "method": "GET",
+        "path": "/scheduled_events",
+        "query": {
+         "organization": "{org_uri}",
+         "min_start_time": "{days_ago:90}",
+         "max_start_time": "{now}",
+         "count": "100",
+         "sort": "start_time:desc"
+        }
+       },
+       "records_path": "collection",
+       "pagination": {
+        "style": "next_url",
+        "next_url_path": "pagination.next_page"
+       },
+       "user_key_path": "event_memberships[].user",
+       "date_path": "start_time",
+       "function": "max"
+      }
+     },
+     "evidence": {
+      "connection.base_url": {
+       "type": "openapi",
+       "ref": "servers[0].url"
+      },
+      "connection.auth": {
+       "type": "openapi",
+       "ref": "components.securitySchemes.bearerAuth"
+      },
+      "users.request": {
+       "type": "openapi",
+       "ref": "GET /organization_memberships"
+      },
+      "users.pagination": {
+       "type": "openapi",
+       "ref": "Pagination.next_page"
+      },
+      "users.fields.external_id": {
+       "type": "openapi",
+       "ref": "OrganizationMembership.user.uri"
+      },
+      "users.fields.email": {
+       "type": "openapi",
+       "ref": "OrganizationMembership.user.email"
+      },
+      "users.fields.status": {
+       "type": "inferred",
+       "ref": "memberships list only current members; pending invites are a separate endpoint"
+      },
+      "users.fields.role": {
+       "type": "openapi",
+       "ref": "OrganizationMembership.role enum user/admin/owner"
+      },
+      "last_active.aggregate": {
+       "type": "inferred",
+       "ref": "no per-user last-login field below Enterprise; most recent hosted event used as proxy"
+      }
+     },
+     "questions": [
+      {
+       "id": "plan",
+       "text": "Which Calendly plan is your organization on? It decides where CloudEagle reads last active from.",
+       "recommended": 0,
+       "options": [
+        {
+         "label": "Standard / Teams (use the most recent hosted meeting as a proxy)",
+         "set": {}
+        },
+        {
+         "label": "Enterprise (use the Activity Log)",
+         "set": {
+          "last_active": {
+           "source": "aggregate",
+           "label": "Most recent Activity Log entry",
+           "aggregate": {
+            "request": {
+             "method": "GET",
+             "path": "/activity_log_entries",
+             "query": {
+              "organization": "{org_uri}",
+              "count": "100",
+              "sort": "occurred_at:desc"
+             }
+            },
+            "records_path": "collection",
+            "pagination": {
+             "style": "next_url",
+             "next_url_path": "pagination.next_page"
+            },
+            "user_key_path": "actor.uri",
+            "date_path": "occurred_at",
+            "function": "max"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "excluded_writes": [
+      "POST /scheduling_links",
+      "POST /webhook_subscriptions",
+      "DELETE /organization_memberships/{uuid}",
+      "POST /organizations/{uuid}/invitations"
+     ]
+    },
+    "changes": [
+     {
+      "location": "users.pagination.next_url_path",
+      "reason": "The response has a full next-page URL at pagination.next_page; the token alone isn't a URL.",
+      "evidence": "seen in test"
+     },
+     {
+      "location": "users.fields.email",
+      "reason": "user.slug isn't an email; the response shape shows user.email is <string:email>.",
+      "evidence": "seen in test"
+     }
+    ]
+   }
+  ]
+ ]
+}

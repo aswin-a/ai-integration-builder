@@ -1,0 +1,129 @@
+
+CloudEagle · AI Integration Builder (prototype v0.1.0)
+Read-only connector from API docs. The AI fills a form; CloudEagle's engine runs it. No code is generated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 1 of 6 · Source
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+What you'll get: people, status, role, last active · read-only. Your token never goes to the AI.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AI is reading the docs
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Fetched 632,416 bytes from developer.calendly.com only  · snapshot sha256 7e7cabd6b94a…
+✓ OpenAPI spec found · 43 read endpoints kept, 22 write endpoints excluded
+… Scanning the docs for hidden instructions to the AI
+    claude-haiku-5-5 · scan · ~13,000 tokens in  done in 4s
+✓ Prompt-injection scan: nothing suspicious (docs still treated as untrusted)
+… Filling the form (0 low-relevance endpoints trimmed to fit)
+    claude-sonnet-5-5 · draft · ~15,767 tokens in 
+    (strict schema mode can't compile the form schema; using JSON mode, then the engine's validator)
+    claude-sonnet-5-5 · draft · ~15,929 tokens in ....... done in 20s
+✓ API host found: api.calendly.com (confirm next)  · 31s
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 2 of 6 · Review AI draft & answer questions
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Needs your input
+  ① The AI found Calendly's API at https://api.calendly.com. Is this Calendly's API host? [Y/n] [y] (auto)
+    Host locked: every request must go to api.calendly.com.
+  ② Is this Calendly account on the Enterprise plan? The activity log (a more accurate last-active source) is Enterprise-only.
+      1. Yes, Enterprise: use the activity log
+      2. No / not sure: use scheduled meetings as a proxy (recommended)
+    Your answer: [2] (auto)
+
+What CloudEagle will read
+  • Who the token belongs to (account check)  GET /users/me
+  • List of people in the account  GET /organization_memberships
+  • Last active: Most recent scheduled meeting hosted (proxy, last 90 days; not a login date)  GET /scheduled_events
+  Write actions are excluded (22 found in the docs, e.g. PATCH /event_type_availability_schedules, POST /contacts, PATCH /contacts/{uuid})
+
+What CloudEagle will store
+Field           Need      Comes from                                    
+external_id     required  user.uri                                      
+email           required  user.email                                    
+status          required  always 'active'                               
+role            optional  role                                          
+is_admin        optional  role                                          
+name            optional  user.name                                     
+created_at      optional  created_at                                    
+last_active_at  required  Most recent scheduled meeting hosted (proxy, l
+  Last active here is a proxy. It never triggers a licence reclaim on its own.
+
+  Technical details
+    Connection: https://api.calendly.com · auth bearer 'Authorization' 'Bearer ' · 60 req/min · errors at message
+    Pagination: {'style': 'next_url', 'next_url_path': 'pagination.next_page', 'limit_param': 'count', 'limit': 100}
+    Location                  Confidence  Evidence   Ref (evidence)                                
+    connection.base_url       High        openapi    servers: https://api.calendly.com             
+    connection.auth           High        openapi    securitySchemes: personal_access_token, http b
+    users.request             Medium      doc_quote  `organization` to look up all users that belon
+    users.pagination          Low         inferred   page_token and count params are documented; pa
+    users.fields.external_id  Low         inferred   Membership record's user object assumed to hav
+    users.fields.email        Low         inferred   Assumed user.email in membership record       
+    users.fields.status       Low         inferred   Memberships list only members; pending invitat
+    users.fields.role         High        openapi    organization_memberships role filter enum: own
+    users.fields.is_admin     High        openapi    role enum: owner, admin, user                 
+    users.fields.name         Low         inferred   Assumed user.name                             
+    users.fields.created_at   Low         inferred   Assumed created_at on membership              
+    last_active.aggregate     Low         inferred   Proxy: scheduled_events supports organization,
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 3 of 6 · Connect  ·  Gate 1
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Calendly connects with a Personal Access Token (bearer).
+Create it with the least access the app allows (read-only if offered). It is used only by the engine, never sent to the AI.
+✓ Connection works
+✓ Members visible on the first page: 1+
+If this token can also make changes, CloudEagle still only reads: writes are blocked at the network layer.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 4 of 6 · Test & fix
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Read-only test on your real account · up to 3 attempts · 25 requests · results quarantined
+
+  Attempt 1: running…
+  Attempt 1 passed · 3 requests
+
+  Checks
+   ✓ 1. Only read data  3 requests, all GET/HEAD to api.calendly.com
+   ✓ 2. Token works  Signed in
+   ✓ 3. Found people  1 people found
+   ✓ 4. Reads every page, once  1 page(s), no duplicates
+   ✓ 5. Every person has an ID, email and status  All present
+   ✓ 6. Values look right  Emails, dates and statuses valid
+   ✓ 7. Last active filled in  1 of 1 people have a last-active date
+   ✓ 8. No secrets leaked  Token absent from logs and from everything sent to the AI
+
+  3 requests · 5.7s · AI cost $0.084 · report: connectors/calendly/report.json
+
+Test passed on attempt 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 5 of 6 · Approve  ·  Gate 2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sample records (5 of 1)
+Email                Name     Role   Status  Last active
+user1@example.com  User One  owner  active  2026-11-06 
+
+People 1 · Complete records 1/1 · Last active found 1/1   (all records: connectors/calendly/sample.csv)
+
+Needs your confirmation
+  ☐ The records look right. I approve this connector (read-only) [Y/n] [y] (auto)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Step 6 of 6 · Go-live settings
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sync how often? (daily/weekly) [daily] (auto)
+At what time (UTC)? [02:00] (auto)
+Owner (email): [user1@example.com] (auto)
+First sync: (1) right after go-live  (2) next scheduled time [1] (auto)
+Shadow mode is always on: data is labelled 'Custom (AI-built)' and kept out of automations until
+3 clean syncs and the owner marks it trusted. Backup owner and second approver: coming in V2.
+
+✓ Live in shadow mode · connectors/calendly/form.json (approved v1.0.0)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sync · Calendly · no AI involved
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ 1 people synced · 3 requests · changes made in Calendly: 0
+ℹ Shadow 1 of 3

@@ -1,0 +1,2 @@
+external_id,email,status,role,is_admin,name,created_at,last_active_at,last_active_source,last_active_confidence
+https://api.calendly.com/users/USER-0001-masked,user1@example.com,active,owner,True,User One,2026-11-06T11:40:29.332679Z,2026-11-06T13:20:00+00:00,"Most recent scheduled meeting hosted (proxy, last 90 days; not a login date)",Low

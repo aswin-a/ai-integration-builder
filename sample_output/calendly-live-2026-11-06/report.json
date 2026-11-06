@@ -1,0 +1,134 @@
+{
+ "app": "Calendly",
+ "outcome": "passed",
+ "message": "Test passed on attempt 1",
+ "next_step": "Review the sample records and approve.",
+ "docs": {
+  "source": "https://developer.calendly.com/openapi/calendly-api.yaml",
+  "kind": "openapi",
+  "sha256": "7e7cabd6b94adf018074b72da8f1c4f4628d98b6af35bc07e5653a658486ef4c",
+  "injection_findings": []
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "passed": true,
+   "error": null,
+   "requests": 3,
+   "note": "",
+   "checks": [
+    {
+     "id": 1,
+     "name": "Only read data",
+     "passed": true,
+     "detail": "3 requests, all GET/HEAD to api.calendly.com",
+     "info": false
+    },
+    {
+     "id": 2,
+     "name": "Token works",
+     "passed": true,
+     "detail": "Signed in",
+     "info": false
+    },
+    {
+     "id": 3,
+     "name": "Found people",
+     "passed": true,
+     "detail": "1 people found",
+     "info": false
+    },
+    {
+     "id": 4,
+     "name": "Reads every page, once",
+     "passed": true,
+     "detail": "1 page(s), no duplicates",
+     "info": false
+    },
+    {
+     "id": 5,
+     "name": "Every person has an ID, email and status",
+     "passed": true,
+     "detail": "All present",
+     "info": false
+    },
+    {
+     "id": 6,
+     "name": "Values look right",
+     "passed": true,
+     "detail": "Emails, dates and statuses valid",
+     "info": false
+    },
+    {
+     "id": 7,
+     "name": "Last active filled in",
+     "passed": true,
+     "detail": "1 of 1 people have a last-active date",
+     "info": false
+    },
+    {
+     "id": 8,
+     "name": "No secrets leaked",
+     "passed": true,
+     "detail": "Token absent from logs and from everything sent to the AI",
+     "info": false
+    }
+   ],
+   "fix_applied": []
+  }
+ ],
+ "requests": [
+  {
+   "method": "GET",
+   "host": "api.calendly.com",
+   "path": "/users/me",
+   "status": 200,
+   "ms": 418,
+   "blocked": null
+  },
+  {
+   "method": "GET",
+   "host": "api.calendly.com",
+   "path": "/organization_memberships",
+   "status": 200,
+   "ms": 3591,
+   "blocked": null
+  },
+  {
+   "method": "GET",
+   "host": "api.calendly.com",
+   "path": "/scheduled_events",
+   "status": 200,
+   "ms": 1127,
+   "blocked": null
+  }
+ ],
+ "requests_used": 3,
+ "budget": 25,
+ "seconds": 5.7,
+ "ai": {
+  "cost_usd": 0.0841,
+  "calls": [
+   {
+    "purpose": "scan",
+    "model": "claude-haiku-5-5",
+    "input_tokens": 13,
+    "output_tokens": 125,
+    "cache_read": 0,
+    "ms": 3675,
+    "cost_usd": 0.0022
+   },
+   {
+    "purpose": "draft",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 3201,
+    "output_tokens": 3127,
+    "cache_read": 0,
+    "ms": 19795,
+    "cost_usd": 0.0819
+   }
+  ]
+ },
+ "people_found": 1,
+ "writes_made": 0
+}

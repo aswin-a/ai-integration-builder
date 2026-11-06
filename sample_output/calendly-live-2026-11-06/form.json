@@ -1,0 +1,251 @@
+{
+ "form_version": "1",
+ "app": {
+  "name": "Calendly"
+ },
+ "connection": {
+  "base_url": "https://api.calendly.com",
+  "auth": {
+   "type": "bearer",
+   "header_name": "Authorization",
+   "prefix": "Bearer ",
+   "credential_label": "Personal Access Token"
+  },
+  "requests_per_minute": 60,
+  "error_message_path": "message",
+  "max_page_size": 100
+ },
+ "bootstrap": [
+  {
+   "id": "whoami",
+   "request": {
+    "method": "GET",
+    "path": "/users/me"
+   },
+   "extract": {
+    "org_uri": "resource.current_organization"
+   }
+  }
+ ],
+ "users": {
+  "request": {
+   "method": "GET",
+   "path": "/organization_memberships",
+   "query": {
+    "organization": "{org_uri}"
+   }
+  },
+  "records_path": "collection",
+  "pagination": {
+   "style": "next_url",
+   "next_url_path": "pagination.next_page",
+   "limit_param": "count",
+   "limit": 100
+  },
+  "fields": {
+   "external_id": {
+    "path": "user.uri"
+   },
+   "email": {
+    "path": "user.email"
+   },
+   "status": {
+    "constant": "active"
+   },
+   "role": {
+    "path": "role"
+   },
+   "is_admin": {
+    "path": "role",
+    "true_values": [
+     "owner",
+     "admin"
+    ]
+   },
+   "name": {
+    "path": "user.name"
+   },
+   "created_at": {
+    "path": "created_at"
+   }
+  }
+ },
+ "last_active": {
+  "source": "aggregate",
+  "label": "Most recent scheduled meeting hosted (proxy, last 90 days; not a login date)",
+  "aggregate": {
+   "request": {
+    "method": "GET",
+    "path": "/scheduled_events",
+    "query": {
+     "organization": "{org_uri}",
+     "min_start_time": "{days_ago:90}",
+     "max_start_time": "{now}",
+     "sort": "start_time:desc"
+    }
+   },
+   "records_path": "collection",
+   "pagination": {
+    "style": "next_url",
+    "next_url_path": "pagination.next_page",
+    "limit_param": "count",
+    "limit": 100
+   },
+   "user_key_path": "event_memberships[].user",
+   "date_path": "start_time",
+   "function": "max"
+  }
+ },
+ "evidence": {
+  "connection.base_url": {
+   "type": "openapi",
+   "ref": "servers: https://api.calendly.com"
+  },
+  "connection.auth": {
+   "type": "openapi",
+   "ref": "securitySchemes: personal_access_token, http bearer"
+  },
+  "connection.requests_per_minute": {
+   "type": "inferred",
+   "ref": "No rate limit documented; conservative default"
+  },
+  "bootstrap.whoami": {
+   "type": "inferred",
+   "ref": "GET /users/me is documented; the resource.current_organization field is not shown in the docs excerpt"
+  },
+  "users.request": {
+   "type": "doc_quote",
+   "ref": "`organization` to look up all users that belong to the organization"
+  },
+  "users.pagination": {
+   "type": "inferred",
+   "ref": "page_token and count params are documented; pagination.next_page as a full URL is assumed from the response shape"
+  },
+  "users.fields.external_id": {
+   "type": "inferred",
+   "ref": "Membership record's user object assumed to have a uri; the response body is elided in the docs"
+  },
+  "users.fields.email": {
+   "type": "inferred",
+   "ref": "Assumed user.email in membership record"
+  },
+  "users.fields.status": {
+   "type": "inferred",
+   "ref": "Memberships list only members; pending invitations are a separate endpoint"
+  },
+  "users.fields.role": {
+   "type": "openapi",
+   "ref": "organization_memberships role filter enum: owner, admin, user"
+  },
+  "users.fields.is_admin": {
+   "type": "openapi",
+   "ref": "role enum: owner, admin, user"
+  },
+  "users.fields.name": {
+   "type": "inferred",
+   "ref": "Assumed user.name"
+  },
+  "users.fields.created_at": {
+   "type": "inferred",
+   "ref": "Assumed created_at on membership"
+  },
+  "last_active.aggregate": {
+   "type": "inferred",
+   "ref": "Proxy: scheduled_events supports organization, min_start_time, max_start_time, sort start_time; host field event_memberships[].user assumed"
+  }
+ },
+ "questions": [
+  {
+   "id": "calendly_plan",
+   "text": "Is this Calendly account on the Enterprise plan? The activity log (a more accurate last-active source) is Enterprise-only.",
+   "options": [
+    {
+     "label": "Yes, Enterprise: use the activity log",
+     "set": {
+      "last_active": {
+       "source": "aggregate",
+       "label": "Last activity log entry by user (last 90 days)",
+       "aggregate": {
+        "request": {
+         "method": "GET",
+         "path": "/activity_log_entries",
+         "query": {
+          "organization": "{org_uri}",
+          "min_occurred_at": "{days_ago:90}"
+         }
+        },
+        "records_path": "collection",
+        "pagination": {
+         "style": "next_url",
+         "next_url_path": "pagination.next_page",
+         "limit_param": "count",
+         "limit": 100
+        },
+        "user_key_path": "actor.uri",
+        "date_path": "occurred_at",
+        "function": "max"
+       }
+      }
+     }
+    },
+    {
+     "label": "No / not sure: use scheduled meetings as a proxy",
+     "set": {
+      "last_active": {
+       "source": "aggregate",
+       "label": "Most recent scheduled meeting hosted (proxy, last 90 days; not a login date)",
+       "aggregate": {
+        "request": {
+         "method": "GET",
+         "path": "/scheduled_events",
+         "query": {
+          "organization": "{org_uri}",
+          "min_start_time": "{days_ago:90}",
+          "max_start_time": "{now}",
+          "sort": "start_time:desc"
+         }
+        },
+        "records_path": "collection",
+        "pagination": {
+         "style": "next_url",
+         "next_url_path": "pagination.next_page",
+         "limit_param": "count",
+         "limit": 100
+        },
+        "user_key_path": "event_memberships[].user",
+        "date_path": "start_time",
+        "function": "max"
+       }
+      }
+     }
+    }
+   ],
+   "recommended": 1,
+   "answer": "No / not sure: use scheduled meetings as a proxy"
+  }
+ ],
+ "excluded_writes": [
+  "PATCH /event_type_availability_schedules",
+  "POST /contacts",
+  "PATCH /contacts/{uuid}",
+  "DELETE /contacts/{uuid}",
+  "POST /data_compliance/deletion/invitees",
+  "POST /data_compliance/deletion/events",
+  "POST /event_types",
+  "POST /one_off_event_types",
+  "PATCH /event_types/{uuid}",
+  "PATCH /meeting_recaps/{uuid}",
+  "DELETE /meeting_recaps/{uuid}",
+  "DELETE /organizations/{org_uuid}/invitations/{uuid}",
+  "DELETE /organization_memberships/{uuid}",
+  "POST /organizations/{uuid}/invitations",
+  "POST /scheduled_events/{uuid}/cancellation",
+  "POST /invitees",
+  "POST /invitee_no_shows",
+  "DELETE /invitee_no_shows/{uuid}",
+  "POST /scheduling_links",
+  "POST /shares",
+  "POST /webhook_subscriptions",
+  "DELETE /webhook_subscriptions/{webhook_uuid}"
+ ]
+}

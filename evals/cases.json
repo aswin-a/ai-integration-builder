@@ -1,0 +1,6 @@
+[
+ {"name": "calendly", "app": "Calendly", "docs": "https://developer.calendly.com/openapi/calendly-api.yaml",
+  "golden": "golden/calendly.form.json", "fixture": "tests/fixtures/calendly.json", "token": "eval-token-calendly"},
+ {"name": "okta", "app": "Okta", "docs": "https://raw.githubusercontent.com/okta/okta-management-openapi-spec/master/dist/current/management-minimal.yaml",
+  "golden": "golden/okta.form.json", "fixture": "tests/fixtures/okta.json", "token": "eval-token-okta"}
+]

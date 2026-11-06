@@ -1,0 +1,340 @@
+[
+ {
+  "match": {
+   "path": "/users/me"
+  },
+  "body": {
+   "resource": {
+    "uri": "https://api.calendly.com/users/USR0000000000000000",
+    "name": "Asha Rao",
+    "slug": "asha-rao",
+    "email": "asha@acme.test",
+    "scheduling_url": "https://calendly.com/asha",
+    "timezone": "Asia/Kolkata",
+    "avatar_url": null,
+    "created_at": "2025-01-10T10:00:00.000000Z",
+    "updated_at": "2026-10-01T10:00:00.000000Z",
+    "current_organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+    "resource_type": "User"
+   }
+  }
+ },
+ {
+  "match": {
+   "path": "/organization_memberships",
+   "query_has": {
+    "page_token": "PAGE2TOKEN"
+   }
+  },
+  "body": {
+   "collection": [
+    {
+     "uri": "https://api.calendly.com/organization_memberships/MEM0000000000000003",
+     "role": "user",
+     "user": {
+      "uri": "https://api.calendly.com/users/USR0000000000000003",
+      "name": "Dana Kim",
+      "slug": "dana-kim",
+      "email": "dana@acme.test",
+      "scheduling_url": "https://calendly.com/dana",
+      "timezone": "Asia/Kolkata",
+      "avatar_url": null,
+      "created_at": "2025-01-13T10:00:00.000000Z",
+      "updated_at": "2026-10-01T10:00:00.000000Z"
+     },
+     "organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+     "created_at": "2025-02-04T09:00:00.000000Z",
+     "updated_at": "2026-09-01T09:00:00.000000Z"
+    },
+    {
+     "uri": "https://api.calendly.com/organization_memberships/MEM0000000000000004",
+     "role": "user",
+     "user": {
+      "uri": "https://api.calendly.com/users/USR0000000000000004",
+      "name": "Eli Park",
+      "slug": "eli-park",
+      "email": "eli@acme.test",
+      "scheduling_url": "https://calendly.com/eli",
+      "timezone": "Asia/Kolkata",
+      "avatar_url": null,
+      "created_at": "2025-01-14T10:00:00.000000Z",
+      "updated_at": "2026-10-01T10:00:00.000000Z"
+     },
+     "organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+     "created_at": "2025-02-05T09:00:00.000000Z",
+     "updated_at": "2026-09-01T09:00:00.000000Z"
+    }
+   ],
+   "pagination": {
+    "count": 2,
+    "next_page": null,
+    "previous_page": null,
+    "next_page_token": null,
+    "previous_page_token": "PAGE1TOKEN"
+   }
+  }
+ },
+ {
+  "match": {
+   "path": "/organization_memberships",
+   "query_has": {
+    "organization": "https://api.calendly.com/organizations/ORG0000000000000001"
+   }
+  },
+  "body": {
+   "collection": [
+    {
+     "uri": "https://api.calendly.com/organization_memberships/MEM0000000000000000",
+     "role": "owner",
+     "user": {
+      "uri": "https://api.calendly.com/users/USR0000000000000000",
+      "name": "Asha Rao",
+      "slug": "asha-rao",
+      "email": "asha@acme.test",
+      "scheduling_url": "https://calendly.com/asha",
+      "timezone": "Asia/Kolkata",
+      "avatar_url": null,
+      "created_at": "2025-01-10T10:00:00.000000Z",
+      "updated_at": "2026-10-01T10:00:00.000000Z"
+     },
+     "organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+     "created_at": "2025-02-01T09:00:00.000000Z",
+     "updated_at": "2026-09-01T09:00:00.000000Z"
+    },
+    {
+     "uri": "https://api.calendly.com/organization_memberships/MEM0000000000000001",
+     "role": "admin",
+     "user": {
+      "uri": "https://api.calendly.com/users/USR0000000000000001",
+      "name": "Ben Ortiz",
+      "slug": "ben-ortiz",
+      "email": "ben@acme.test",
+      "scheduling_url": "https://calendly.com/ben",
+      "timezone": "Asia/Kolkata",
+      "avatar_url": null,
+      "created_at": "2025-01-11T10:00:00.000000Z",
+      "updated_at": "2026-10-01T10:00:00.000000Z"
+     },
+     "organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+     "created_at": "2025-02-02T09:00:00.000000Z",
+     "updated_at": "2026-09-01T09:00:00.000000Z"
+    },
+    {
+     "uri": "https://api.calendly.com/organization_memberships/MEM0000000000000002",
+     "role": "user",
+     "user": {
+      "uri": "https://api.calendly.com/users/USR0000000000000002",
+      "name": "Chen Li",
+      "slug": "chen-li",
+      "email": "chen@acme.test",
+      "scheduling_url": "https://calendly.com/chen",
+      "timezone": "Asia/Kolkata",
+      "avatar_url": null,
+      "created_at": "2025-01-12T10:00:00.000000Z",
+      "updated_at": "2026-10-01T10:00:00.000000Z"
+     },
+     "organization": "https://api.calendly.com/organizations/ORG0000000000000001",
+     "created_at": "2025-02-03T09:00:00.000000Z",
+     "updated_at": "2026-09-01T09:00:00.000000Z"
+    }
+   ],
+   "pagination": {
+    "count": 3,
+    "next_page": "https://api.calendly.com/organization_memberships?count=100&organization=https://api.calendly.com/organizations/ORG0000000000000001&page_token=PAGE2TOKEN",
+    "previous_page": null,
+    "next_page_token": "PAGE2TOKEN",
+    "previous_page_token": null
+   }
+  }
+ },
+ {
+  "match": {
+   "path": "/organization_memberships"
+  },
+  "status": 400,
+  "body": {
+   "title": "Invalid Argument",
+   "message": "The supplied parameters are invalid.",
+   "details": [
+    {
+     "parameter": "organization",
+     "message": "is required"
+    }
+   ]
+  }
+ },
+ {
+  "match": {
+   "path": "/scheduled_events",
+   "query_has": {
+    "organization": "https://api.calendly.com/organizations/ORG0000000000000001"
+   }
+  },
+  "body": {
+   "collection": [
+    {
+     "uri": "https://api.calendly.com/scheduled_events/EVT0000000000000001",
+     "name": "30 Minute Meeting",
+     "status": "active",
+     "start_time": "2026-11-05T11:53:42.000000Z",
+     "end_time": "2026-11-05T11:53:42.000000Z",
+     "event_type": "https://api.calendly.com/event_types/ET1",
+     "location": {
+      "type": "zoom"
+     },
+     "invitees_counter": {
+      "total": 1,
+      "active": 1,
+      "limit": 1
+     },
+     "created_at": "2026-11-05T11:53:42.000000Z",
+     "updated_at": "2026-11-05T11:53:42.000000Z",
+     "event_memberships": [
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000000",
+       "user_email": "asha@acme.test",
+       "user_name": "Asha Rao"
+      }
+     ],
+     "event_guests": []
+    },
+    {
+     "uri": "https://api.calendly.com/scheduled_events/EVT0000000000000002",
+     "name": "30 Minute Meeting",
+     "status": "active",
+     "start_time": "2026-11-03T11:53:42.000000Z",
+     "end_time": "2026-11-03T11:53:42.000000Z",
+     "event_type": "https://api.calendly.com/event_types/ET1",
+     "location": {
+      "type": "zoom"
+     },
+     "invitees_counter": {
+      "total": 1,
+      "active": 1,
+      "limit": 1
+     },
+     "created_at": "2026-11-03T11:53:42.000000Z",
+     "updated_at": "2026-11-03T11:53:42.000000Z",
+     "event_memberships": [
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000001",
+       "user_email": "ben@acme.test",
+       "user_name": "Ben Ortiz"
+      }
+     ],
+     "event_guests": []
+    },
+    {
+     "uri": "https://api.calendly.com/scheduled_events/EVT0000000000000003",
+     "name": "30 Minute Meeting",
+     "status": "active",
+     "start_time": "2026-11-01T11:53:42.000000Z",
+     "end_time": "2026-11-01T11:53:42.000000Z",
+     "event_type": "https://api.calendly.com/event_types/ET1",
+     "location": {
+      "type": "zoom"
+     },
+     "invitees_counter": {
+      "total": 1,
+      "active": 1,
+      "limit": 1
+     },
+     "created_at": "2026-11-01T11:53:42.000000Z",
+     "updated_at": "2026-11-01T11:53:42.000000Z",
+     "event_memberships": [
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000000",
+       "user_email": "asha@acme.test",
+       "user_name": "Asha Rao"
+      },
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000002",
+       "user_email": "chen@acme.test",
+       "user_name": "Chen Li"
+      }
+     ],
+     "event_guests": []
+    },
+    {
+     "uri": "https://api.calendly.com/scheduled_events/EVT0000000000000004",
+     "name": "30 Minute Meeting",
+     "status": "active",
+     "start_time": "2026-10-17T11:53:42.000000Z",
+     "end_time": "2026-10-17T11:53:42.000000Z",
+     "event_type": "https://api.calendly.com/event_types/ET1",
+     "location": {
+      "type": "zoom"
+     },
+     "invitees_counter": {
+      "total": 1,
+      "active": 1,
+      "limit": 1
+     },
+     "created_at": "2026-10-17T11:53:42.000000Z",
+     "updated_at": "2026-10-17T11:53:42.000000Z",
+     "event_memberships": [
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000001",
+       "user_email": "ben@acme.test",
+       "user_name": "Ben Ortiz"
+      }
+     ],
+     "event_guests": []
+    },
+    {
+     "uri": "https://api.calendly.com/scheduled_events/EVT0000000000000005",
+     "name": "30 Minute Meeting",
+     "status": "active",
+     "start_time": "2026-09-27T11:53:42.000000Z",
+     "end_time": "2026-09-27T11:53:42.000000Z",
+     "event_type": "https://api.calendly.com/event_types/ET1",
+     "location": {
+      "type": "zoom"
+     },
+     "invitees_counter": {
+      "total": 1,
+      "active": 1,
+      "limit": 1
+     },
+     "created_at": "2026-09-27T11:53:42.000000Z",
+     "updated_at": "2026-09-27T11:53:42.000000Z",
+     "event_memberships": [
+      {
+       "user": "https://api.calendly.com/users/USR0000000000000003",
+       "user_email": "dana@acme.test",
+       "user_name": "Dana Kim"
+      }
+     ],
+     "event_guests": []
+    }
+   ],
+   "pagination": {
+    "count": 5,
+    "next_page": null,
+    "previous_page": null,
+    "next_page_token": null,
+    "previous_page_token": null
+   }
+  }
+ },
+ {
+  "match": {
+   "path": "/activity_log_entries"
+  },
+  "status": 403,
+  "body": {
+   "title": "Permission Denied",
+   "message": "This feature is only available on the Enterprise plan"
+  }
+ },
+ {
+  "match": {
+   "method": "POST",
+   "path": "/scheduling_links"
+  },
+  "status": 201,
+  "body": {
+   "resource": {}
+  }
+ }
+]

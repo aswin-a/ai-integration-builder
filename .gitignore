@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+connectors/
+evals/last_run.json
+.env
+snapshot/
+*.bin
+.ce_token*
+DEMO.md
