@@ -73,8 +73,8 @@ def describe_request(where: str, form: dict) -> str:
 def cmd_build(a: argparse.Namespace) -> int:
     global AUTO_YES
     AUTO_YES = a.yes
-    print(bold(f"\nCloudEagle · AI Integration Builder (prototype v{__version__})"))
-    print(dim("Read-only connector from API docs. The AI fills a form; CloudEagle's engine runs it. No code is generated."))
+    print(bold(f"\nAI Integration Builder (prototype v{__version__})"))
+    print(dim("Read-only connector from API docs. The AI fills a form; the engine runs it. No code is generated."))
 
     # ---------------- Step 1: Source
     step(1, "Source")
@@ -111,7 +111,7 @@ def cmd_build(a: argparse.Namespace) -> int:
         print(f"{INFO} Model-based injection scan skipped ({e}); pattern scan still applied.")
     if model_hits:
         for s in model_hits:
-            docs.text_for_model = docs.text_for_model.replace(s, "[removed by CloudEagle: suspected instruction to the AI]")
+            docs.text_for_model = docs.text_for_model.replace(s, "[removed: suspected instruction to the AI]")
         docs.injection_findings += [{"type": "model_flagged", "snippet": s[:140]} for s in model_hits]
     if docs.injection_findings:
         print(f"{yellow('!')} Prompt-injection scan: {len(docs.injection_findings)} suspicious passage(s) removed before the AI saw them")
@@ -165,12 +165,12 @@ def cmd_build(a: argparse.Namespace) -> int:
             q["answer"] = o.get("label")
         except (ValueError, IndexError):
             print(dim("    Kept the recommended option."))
-    print(bold("\nWhat CloudEagle will read"))
+    print(bold("\nWhat the connector will read"))
     for where, r in all_requests(form):
         print(f"  • {describe_request(where, form)}  {dim(r.get('method', '') + ' ' + r.get('path', ''))}")
     ex = form.get("excluded_writes") or docs.write_ops
     print(f"  {dim(f'Write actions are excluded ({len(ex)} found in the docs, e.g. ' + ', '.join(ex[:3]) + ')') if ex else dim('Write actions are excluded')}")
-    print(bold("\nWhat CloudEagle will store"))
+    print(bold("\nWhat the connector will store"))
     fields = form["users"]["fields"]
     rows = []
     for f in CONTRACT_FIELDS:
@@ -211,7 +211,7 @@ def cmd_build(a: argparse.Namespace) -> int:
     n_vis = len(pres.records)
     print(f"{OK if n_vis else FAIL} Members visible on the first page: {bold(str(n_vis))}{more}"
           + ("" if n_vis else red("  (0 = the token can't see your members)")))
-    print(dim("If this token can also make changes, CloudEagle still only reads: writes are blocked at the network layer."))
+    print(dim("If this token can also make changes, the connector still only reads: writes are blocked at the network layer."))
 
     # ---------------- Step 4: Test & fix
     step(4, "Test & fix")
@@ -467,7 +467,7 @@ def _make_transport(a):
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="python3 -m cebuilder", description="CloudEagle AI Integration Builder (prototype)")
+    p = argparse.ArgumentParser(prog="python3 -m cebuilder", description="AI Integration Builder (prototype)")
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="Build a connector from API docs (interactive)")
     b.add_argument("--app"); b.add_argument("--docs"); b.add_argument("--out")

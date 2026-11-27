@@ -1,6 +1,6 @@
 """Calendly connector: read-only users + last active.
 
-GENERATED FROM AN APPROVED CLOUDEAGLE CONNECTOR FORM by a fixed template
+GENERATED FROM AN APPROVED CONNECTOR FORM by a fixed template
 (no AI-written code). Generated 2026-11-06T13:23:02+00:00. Standard library only.
 Usage:  CE_TOKEN=<token> python3 calendly_connector.py
 """

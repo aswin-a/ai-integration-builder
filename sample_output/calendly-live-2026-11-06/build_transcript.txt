@@ -1,6 +1,6 @@
 
-CloudEagle · AI Integration Builder (prototype v0.1.0)
-Read-only connector from API docs. The AI fills a form; CloudEagle's engine runs it. No code is generated.
+AI Integration Builder (prototype v0.1.0)
+Read-only connector from API docs. The AI fills a form; the engine runs it. No code is generated.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Step 1 of 6 · Source
@@ -32,13 +32,13 @@ Needs your input
       2. No / not sure: use scheduled meetings as a proxy (recommended)
     Your answer: [2] (auto)
 
-What CloudEagle will read
+What the connector will read
   • Who the token belongs to (account check)  GET /users/me
   • List of people in the account  GET /organization_memberships
   • Last active: Most recent scheduled meeting hosted (proxy, last 90 days; not a login date)  GET /scheduled_events
   Write actions are excluded (22 found in the docs, e.g. PATCH /event_type_availability_schedules, POST /contacts, PATCH /contacts/{uuid})
 
-What CloudEagle will store
+What the connector will store
 Field           Need      Comes from                                    
 external_id     required  user.uri                                      
 email           required  user.email                                    
@@ -74,7 +74,7 @@ Calendly connects with a Personal Access Token (bearer).
 Create it with the least access the app allows (read-only if offered). It is used only by the engine, never sent to the AI.
 ✓ Connection works
 ✓ Members visible on the first page: 1+
-If this token can also make changes, CloudEagle still only reads: writes are blocked at the network layer.
+If this token can also make changes, the connector still only reads: writes are blocked at the network layer.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Step 4 of 6 · Test & fix

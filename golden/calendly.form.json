@@ -52,7 +52,7 @@
     "last_active.aggregate": {"type": "inferred", "ref": "no per-user last-login field below Enterprise; most recent hosted event used as proxy"}
   },
   "questions": [
-    {"id": "plan", "text": "Which Calendly plan is your organization on? It decides where CloudEagle reads last active from.",
+    {"id": "plan", "text": "Which Calendly plan is your organization on? It decides where the connector reads last active from.",
      "recommended": 0,
      "options": [
        {"label": "Standard / Teams (use the most recent hosted meeting as a proxy)", "set": {}},

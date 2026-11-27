@@ -23,7 +23,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 from .form import ALLOWED_METHODS, CANONICAL_STATUS, api_host, get_path, validate_form
 
-USER_AGENT = "cloudeagle-ai-integration-builder-prototype/0.1"
+USER_AGENT = "ai-integration-builder-prototype/0.1"
 
 
 # --------------------------------------------------------------------------- errors

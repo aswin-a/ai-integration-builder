@@ -140,7 +140,7 @@
   "questions": [
    {
     "id": "plan",
-    "text": "Which Calendly plan is your organization on? It decides where CloudEagle reads last active from.",
+    "text": "Which Calendly plan is your organization on? It decides where the connector reads last active from.",
     "recommended": 0,
     "options": [
      {
@@ -330,7 +330,7 @@
      "questions": [
       {
        "id": "plan",
-       "text": "Which Calendly plan is your organization on? It decides where CloudEagle reads last active from.",
+       "text": "Which Calendly plan is your organization on? It decides where the connector reads last active from.",
        "recommended": 0,
        "options": [
         {

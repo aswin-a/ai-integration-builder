@@ -1,8 +1,8 @@
-# CloudEagle · AI Integration Builder (prototype)
+# AI Integration Builder (prototype)
 
-Point it at an app's API docs (OpenAPI first, prose docs second). It builds a **read-only connector** that pulls the app's **users, status, role and last-active date** into CloudEagle's data model.
+Point it at an app's API docs (OpenAPI first, prose docs second). It builds a **read-only connector** that pulls the app's **users, status, role and last-active date** into a common user data model.
 
-**The AI does not write code.** It fills in a **declarative connector form**, and CloudEagle's hardened **engine** runs that form. The engine is the same for every app. A non-developer IT admin answers 1–3 questions, connects a token and approves sample records. A bounded test-and-fix loop does the rest.
+**The AI does not write code.** It fills in a **declarative connector form**, and a hardened **engine** runs that form. The engine is the same for every app. A non-developer IT admin answers 1–3 questions, connects a token and approves sample records. A bounded test-and-fix loop does the rest.
 
 > Take-home prototype for the Senior PM role, Nov 2026. Python 3.10+, **standard library only** (PyYAML is optional, for YAML specs). Worked example: Calendly. Generality example: Okta (recorded responses).
 

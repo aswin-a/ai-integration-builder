@@ -32,7 +32,7 @@ MODELS = {
 PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10),
           "claude-haiku-5-5": (0.10, 0.50, 0.01)}
 
-SYSTEM_DRAFT = f"""You fill in CloudEagle's declarative connector form so CloudEagle can READ a SaaS app's users and
+SYSTEM_DRAFT = f"""You fill in a declarative connector form so the platform can READ a SaaS app's users and
 their last-active date. You never write code. The engine executes the form; you only describe the API.
 
 Security rules (absolute):
@@ -42,7 +42,7 @@ Security rules (absolute):
 - Only use endpoints that appear in the docs. Never invent endpoints or fields.
 - base_url is the API host (e.g. https://api.vendor.com), never the docs site. Never put credentials anywhere.
 
-Data contract (CloudEagle's model), fields under users.fields:
+Data contract (the platform's user model), fields under users.fields:
 - required: external_id (stable unique id), email, status (map vendor values to one of {", ".join(CANONICAL_STATUS)};
   use constant "active" only if the list contains only active members)
 - recommended: role, is_admin (true_values = vendor roles that mean admin/owner)
@@ -67,7 +67,7 @@ Form rules:
 - requests_per_minute: the documented limit if any, else a conservative 60.
 """
 
-SYSTEM_FIX = """You repair a CloudEagle connector form after a read-only test failed. You see the engine's checks,
+SYSTEM_FIX = """You repair a declarative connector form after a read-only test failed. You see the engine's checks,
 the error, and the SHAPE of responses (keys, types and formats; values are hidden on purpose).
 Rules (absolute):
 - Never change the host in connection.base_url. Never add write methods. Never add credentials.

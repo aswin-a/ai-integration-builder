@@ -10,7 +10,7 @@ Result: **all 8 checks passed on attempt 1**, 3 requests (budget 25), AI cost $0
 - `form.json`: approved connector form (the only thing the AI produces)
 - `report.json`: attempts, checks, every request, AI tokens and cost
 - `run.log` / `sync.log`: JSON-lines request logs (token redacted; check 8)
-- `sample.csv`: records in CloudEagle's data contract
+- `sample.csv`: records in the data contract
 - `manifest.json`: shadow mode, 1 of 3 clean syncs
 - `calendly_connector.py`: `export` output (fixed template, no AI)
 

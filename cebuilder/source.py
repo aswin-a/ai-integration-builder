@@ -65,7 +65,7 @@ def fetch(source: str) -> tuple[bytes, str | None, str]:
         raise ValueError("Docs must be an https URL or a local file")
     domain = (u.hostname or "").lower()
     opener = urllib.request.build_opener(_SameDomainRedirect(domain))
-    req = urllib.request.Request(source, headers={"User-Agent": "cloudeagle-ai-integration-builder-prototype/0.1",
+    req = urllib.request.Request(source, headers={"User-Agent": "ai-integration-builder-prototype/0.1",
                                                   "Accept": "application/json, application/yaml, text/yaml, text/html, */*"})
     with opener.open(req, timeout=30) as r:
         data = r.read()
@@ -100,7 +100,7 @@ def scan_and_strip(text: str) -> tuple[str, list[dict]]:
         around = r"[^\n\"]{0,160}(?:" + pat + r")[^\n\"]{0,160}"
         for m in re.finditer(around, text, re.I):
             findings.append({"type": kind, "snippet": m.group(0).strip()[:140]})
-        text = re.sub(around, "[removed by CloudEagle: suspected instruction to the AI]", text, flags=re.I)
+        text = re.sub(around, "[removed: suspected instruction to the AI]", text, flags=re.I)
     return text, findings
 
 

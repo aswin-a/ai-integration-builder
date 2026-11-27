@@ -2,7 +2,7 @@
 
 This answers the brief's "generate the code" literally, without letting the
 LLM write code: a fixed template, filled with the approved form's values.
-The output is for transparency, portability and code review; CloudEagle
+The output is for transparency, portability and code review; the platform
 itself runs the form on the engine."""
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 TEMPLATE = '''"""{app} connector: read-only users + last active.
 
-GENERATED FROM AN APPROVED CLOUDEAGLE CONNECTOR FORM by a fixed template
+GENERATED FROM AN APPROVED CONNECTOR FORM by a fixed template
 (no AI-written code). Generated {ts}. Standard library only.
 Usage:  {env}=<token> python3 {fname}
 """
